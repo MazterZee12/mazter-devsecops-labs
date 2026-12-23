@@ -1,6 +1,6 @@
 # 01 — Secret Leak Scanner
 
-Status: **Sedang dikerjakan** — sesi 1 selesai 22 Desember 2026, uji secret dummy sesi 2 terbukti ditolak 23 Desember 2026; tinggal menerapkan scanner ke repo SecureEdge dan menulis pelajaran.
+Status: **Selesai** — sesi 1 selesai 22 Desember 2026; uji secret dummy sesi 2 terbukti ditolak dan scanner diterapkan ke repo SecureEdge pada 23 Desember 2026.
 
 ## Masalah
 
@@ -64,9 +64,9 @@ Run pertama lebih lama karena pre-commit membangun gitleaks dulu.
 
 - Percobaan pertama: token dummy sekuensial `ghp_1234567890ABC...` di `dummy-secret-test.txt` malah **Passed** dan membentuk commit lokal `ac68734`. Pola sekuensial seperti itu tampaknya difilter sebagai contoh/test. Commit lokal tersebut dibatalkan dengan `git reset --hard HEAD~1` dan tidak pernah di-push.
 - Percobaan kedua: token dummy acak 36 karakter format GitHub (`ghp_...`, dibuat lokal, bukan token asli) di `app.env` **ditolak saat commit**: `Detect hardcoded secrets...Failed`, RuleID `github-pat`, entropy 4.853056, `leaks found: 1`, nilai secret tampil sebagai `REDACTED`. Screenshot terminal ini bukti utama lab.
-- [ ] File dummy `app.env` dihapus dari staging dan folder, lalu commit bersih README berjalan
-- [ ] Scanner yang sama diterapkan ke repo SecureEdge Lab
-- [ ] Status lab diubah jadi selesai setelah dua poin di atas terbukti
+- File dummy `app.env` dihapus dari staging dan folder; commit bersih README lab berjalan dengan hook `Passed` dan ter-push sebagai `d7bd35b`.
+- Scanner yang sama diterapkan ke repo SecureEdge Lab: config gitleaks v8.30.1 disalin, hook terpasang, `run --all-files` **Passed**, commit `ce35fe9` ter-push ke `main` SecureEdge.
+- Pelajaran ditulis dengan kata-kata sendiri dan status lab diubah jadi selesai di README ini dan README utama repo.
 
 ## Batasan
 
@@ -77,4 +77,8 @@ Run pertama lebih lama karena pre-commit membangun gitleaks dulu.
 
 ## Pelajaran
 
-[ISI DENGAN KATA-KATA SENDIRI SETELAH SESI 2 — contoh arah: bedanya mencegah sebelum commit vs membersihkan sesudah ter-push, dan kenapa nama file config harus persis `.pre-commit-config.yaml`.]
+Mencegah sebelum commit lebih baik karena secret tidak masuk ke GitHub. Kalau sudah ter-push, secret tersebut harus dihapus dari repository dan diganti.
+
+Dummy sekuensial bisa lolos karena polanya mudah dikenali sebagai data contoh. Sedangkan dummy acak ditolak karena bentuknya mirip secret asli.
+
+Kalau secret asli terlanjur ter-push, saya akan segera mengganti atau me-revoke secret tersebut, menghapusnya dari repository, lalu memastikan secret baru disimpan dengan aman dan tidak ikut ter-commit.
