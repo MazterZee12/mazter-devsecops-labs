@@ -68,6 +68,20 @@ Run pertama lebih lama karena pre-commit membangun gitleaks dulu.
 - Scanner yang sama diterapkan ke repo SecureEdge Lab: config gitleaks v8.30.1 disalin, hook terpasang, `run --all-files` **Passed**, commit `ce35fe9` ter-push ke `main` SecureEdge.
 - Pelajaran ditulis dengan kata-kata sendiri dan status lab diubah jadi selesai di README ini dan README utama repo.
 
+### Screenshot bukti
+
+Token dummy acak ditolak saat commit — `Failed`, RuleID `github-pat`, secret ter-redact:
+
+![Secret dummy acak ditolak gitleaks](assets/bukti-secret-dummy-ditolak.png)
+
+Dummy sekuensial yang lolos pada percobaan pertama — batasan scanner terhadap pola contoh/test:
+
+![Dummy sekuensial lolos](assets/bukti-dummy-sekuensial-lolos.png)
+
+Scanner yang sama diterapkan ke repo SecureEdge — scan bersih `Passed`, commit `ce35fe9` ter-push:
+
+![Scanner diterapkan ke SecureEdge](assets/bukti-scanner-secureedge.png)
+
 ## Batasan
 
 - Hook hanya memindai perubahan yang di-stage di laptop ini. Clone baru di komputer lain harus menjalankan `pre-commit install` lagi.
