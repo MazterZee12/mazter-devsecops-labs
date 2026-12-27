@@ -1,6 +1,6 @@
 # 02 — Python CI Template
 
-Status: **Sedang dikerjakan**
+Status: **Selesai**
 
 Template Continuous Integration (CI) untuk project Python memakai GitHub Actions. Setiap push atau pull request yang mengubah folder lab ini akan otomatis menjalankan lint dan test di beberapa versi Python, jadi kode yang rusak ketahuan sebelum digabung.
 
@@ -36,9 +36,19 @@ Hasil yang diharapkan: Ruff `All checks passed!` dan Pytest `5 passed`.
 
 ## Bukti hasil
 
-- [ ] Test lokal lolos (output/screenshot)
-- [ ] Workflow GitHub Actions hijau di semua versi Python (screenshot tab Actions)
-- [ ] Uji kegagalan: test sengaja dibuat gagal, CI merah, lalu diperbaiki dan hijau lagi
+- [x] Test lokal lolos: Ruff `All checks passed!`, Pytest `5 passed`.
+- [x] Workflow GitHub Actions hijau (Python CI #1, commit `cc0a029`).
+- [x] Uji kegagalan: test sengaja dibuat gagal, CI merah (Python CI #2, commit `ded71b7`), lalu diperbaiki dan hijau lagi (Python CI #3, commit `488f88c`).
+
+### Screenshot bukti
+
+Test lokal lolos:
+
+![Test lokal lolos](assets/bukti-test-lokal.png)
+
+Siklus CI hijau, merah saat test sengaja dirusak, lalu hijau lagi setelah diperbaiki:
+
+![CI hijau merah hijau](assets/bukti-ci-hijau-merah-hijau.png)
 
 ## Keputusan dan trade-off
 
@@ -48,4 +58,6 @@ Hasil yang diharapkan: Ruff `All checks passed!` dan Pytest `5 passed`.
 
 ## Pelajaran
 
-_Diisi dengan kata-kata saya sendiri setelah lab selesai._
+1. CI otomatis lebih baik karena setiap ada perubahan kode langsung di-test otomatis, jadi tidak perlu test manual terus dan kesalahan bisa cepat diketahui.
+2. Uji test sengaja dirusak membuktikan bahwa sistem test bisa mendeteksi kesalahan dan tidak asal menyatakan berhasil.
+3. Aku akan cek dulu penyebab CI merah, perbaiki error, lalu jalankan test ulang sampai berhasil sebelum melakukan merge.

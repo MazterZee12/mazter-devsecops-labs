@@ -9,7 +9,7 @@ Setiap lab kecil, selesai, dan punya bukti hasil: cara menjalankan dari nol, out
 | No | Lab | Fokus | Status |
 |----|-----|-------|--------|
 | 01 | [Secret Leak Scanner](01-secret-leak-scanner/) | Deteksi secret yang tidak sengaja ter-commit | Selesai |
-| 02 | [Python CI Template](02-python-ci-template/) | GitHub Actions untuk test dan lint Python | Sedang dikerjakan |
+| 02 | [Python CI Template](02-python-ci-template/) | GitHub Actions untuk test dan lint Python | Selesai |
 | 03 | Web Pentest Lab (lokal) | SQL injection dan XSS di lab sendiri, laporan temuan | Direncanakan |
 | 04 | Brute Force Log Detector | Deteksi pola brute force dari log | Direncanakan |
 
