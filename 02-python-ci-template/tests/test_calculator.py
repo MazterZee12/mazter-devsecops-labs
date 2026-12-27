@@ -1,10 +1,10 @@
-﻿import pytest
+import pytest
 
 from src.calculator import bagi, kali, kurang, tambah
 
 
 def test_tambah():
-    assert tambah(2, 3) == 6
+    assert tambah(2, 3) == 5
 
 
 def test_kurang():
